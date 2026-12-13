@@ -1,5 +1,11 @@
 # Sipk.ai POD changelog
 
+## Unreleased — proposed on 2026-12-13, not approved yet
+
+Fixes the founder asked for on 2026-12-13, after a project that had just adopted 2.10.0 could not pass its full gate. Everything here is a proposal on the branch `fix/evals-in-adopted-project`: its rows in `method/IMPROVEMENTS.md` are `PROPOSED`, and nothing counts as applied, or gets a version number, until he approves it with his name and date (R-1.2).
+
+- **The evaluations run in their own project** (SI-188). Started from a project's gate, `run-evals.sh` ran its cases inside that project, where 10 of 71 failed on day one: the fixtures are written for the evaluation project's folders and model name, not for the ones `adopt.sh` sets, and one case read the project's own branch. It now always builds the throwaway evaluation project and runs the cases there. The cases moved to `sdlc/evals/cases.sh` unchanged; two new ones prove that an adopting project is left out and that the cases refuse to start anywhere else.
+
 ## 2.10.0 — 2026-11-01
 
 Token budgets no longer stop for the founder (SI-187). His decision, in his words: "You dont need to ask my anymore about budget raise, just raise and dont ask me never anynore", then "Yes, both", 2026-11-01.

@@ -80,6 +80,26 @@ pack_ok() {
 }
 evaluate "review pack: design pack holds the contract only" 0       "pack ok"                   pack_ok design CONTRACT-ROW
 evaluate "review pack: review pack holds the validated design" 0    "pack ok"                   pack_ok review DESIGN-CONTRACT-ROW
+# On a story branch the diff holds the story's own record and its saved
+# findings. The pack keeps the code's diff and leaves that folder out (SI-189).
+pack_diff() {
+  local d="$tmp/packdiff" p absent
+  mkdir -p "$d/sipkai-pod/sdlc" "$d/records/findings" "$d/stories"; cp -R sipkai-pod/sdlc/scripts "$d/sipkai-pod/sdlc/scripts"
+  printf 'SDLC_STORIES_DIR="stories"; SDLC_RECORDS_DIR="records"\n' > "$d/sdlc.config.sh"
+  git -C "$d" init -q -b main && git -C "$d" add -A && git -C "$d" -c user.email=eval@example.test -c user.name=eval commit -qm main
+  git -C "$d" checkout -q -b story
+  cp "$F/records/review-pack/STORY-901.md" "$d/records/"; echo EARLIER-REVIEW-ROW > "$d/records/findings/review-STORY-901-adam.md"; echo CODE-CHANGE-ROW > "$d/app.js"
+  git -C "$d" add -A && git -C "$d" -c user.email=eval@example.test -c user.name=eval commit -qm story
+  p=$(cd "$d" && bash sipkai-pod/sdlc/scripts/review-pack.sh STORY-901 review) || return 1
+  for present in DESIGN-CONTRACT-ROW CODE-CHANGE-ROW; do
+    grep -q "$present" "$d/$p" || { echo "the pack lacks $present"; return 1; }
+  done
+  for absent in LEDGER-ROW DESIGN-FINDING-ROW REVIEW-CONCLUSION-ROW EARLIER-REVIEW-ROW "## Review Verdict"; do
+    grep -q "$absent" "$d/$p" && { echo "the pack leaks $absent"; return 1; }
+  done
+  echo "pack ok"
+}
+evaluate "review pack: the diff leaves the record and its findings out" 0 "pack ok"                pack_diff
 
 evaluate "drift: clean file with angle brackets passes"   0       "no TODO or UNCONFIGURED"   env CHECK_TRUTH_FILES="$F/drift/clean.md" bash "$S/check-doc-drift.sh"
 evaluate "drift: TODO marker is caught"                   nonzero "markers remain"            env CHECK_TRUTH_FILES="$F/drift/marker.md" bash "$S/check-doc-drift.sh"

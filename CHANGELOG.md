@@ -5,6 +5,7 @@
 Fixes the founder asked for on 2026-12-13, after a project that had just adopted 2.10.0 could not pass its full gate. Everything here is a proposal on the branch `fix/evals-in-adopted-project`: its rows in `method/IMPROVEMENTS.md` are `PROPOSED`, and nothing counts as applied, or gets a version number, until he approves it with his name and date (R-1.2).
 
 - **The evaluations run in their own project** (SI-188). Started from a project's gate, `run-evals.sh` ran its cases inside that project, where 10 of 71 failed on day one: the fixtures are written for the evaluation project's folders and model name, not for the ones `adopt.sh` sets, and one case read the project's own branch. It now always builds the throwaway evaluation project and runs the cases there. The cases moved to `sdlc/evals/cases.sh` unchanged; two new ones prove that an adopting project is left out and that the cases refuse to start anywhere else.
+- **The review pack's diff leaves the record out** (SI-189). The case that failed on a story branch was right: the diff at the end of the pack held the story's own change record whole, and with it the ledger, the earlier findings and the Review Verdict that the pack strips from the record above (R-6.1). The diff now leaves the change records folder out and says so; one new case proves it. This changes what reviewers are sent.
 
 ## 2.10.0 — 2026-11-01
 

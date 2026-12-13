@@ -142,6 +142,9 @@ mkdir -p "$tmp/nokey"
 printf '#!/bin/sh\nexit 44\n' > "$tmp/nokey/security"; chmod +x "$tmp/nokey/security"
 evaluate "second opinion: missing key exits 2 with a message" 0   "no key: exit 2"            env CHECK_RECORDS_DIR="$F/records/good-planned" bash -c 'PATH="$1:$PATH" bash "$2/second-opinion.sh" STORY-901 design --auto 2>&1; rc=$?; [ "$rc" -eq 2 ] && echo "no key: exit 2"' _ "$tmp/nokey" "$S"
 evaluate "second opinion: missing key names the Keychain item" nonzero "sipkai-openai-api"   env CHECK_RECORDS_DIR="$F/records/good-planned" PATH="$tmp/nokey:$PATH" bash "$S/second-opinion.sh" STORY-901 design --auto
+# --auto is read wherever it stands (SI-191): put first, it was taken for the story id.
+evaluate "second opinion: --auto before the story id is read as --auto" nonzero "sipkai-openai-api" env CHECK_RECORDS_DIR="$F/records/good-planned" PATH="$tmp/nokey:$PATH" bash "$S/second-opinion.sh" --auto STORY-901 design
+evaluate "second opinion: an unknown option is named, not taken for the story" nonzero "Unknown option '--automatic'" env CHECK_RECORDS_DIR="$F/records/good-planned" PATH="$tmp/nokey:$PATH" bash "$S/second-opinion.sh" --automatic STORY-901 design
 
 # Second opinion: an API error or an empty answer ends in exit 3, "NOT
 # obtained", and no findings file (SI-089). Stand-ins for `security` and

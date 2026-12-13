@@ -27,6 +27,12 @@ create() {
 create sdlc.config.sh sipkai-pod/templates/setup/sdlc.config.sh
 create AGENTS.md sipkai-pod/templates/setup/AGENTS.md
 create .gitleaks.toml sipkai-pod/templates/setup/gitleaks.toml
+# The gate writes into build/; a tracked gate-last.log changes on every run (SI-190).
+if [ ! -e .gitignore ] || git check-ignore -q build/gate-last.log; then
+  create .gitignore sipkai-pod/templates/setup/gitignore
+else
+  echo "kept     .gitignore (add the line build/ to it: the gate writes its log, receipts and review packs there)"
+fi
 mkdir -p docs
 create docs/SDLC-PROJECT.md sipkai-pod/templates/setup/SDLC-PROJECT.md
 if [ ! -e CLAUDE.md ]; then

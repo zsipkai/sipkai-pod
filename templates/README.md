@@ -49,5 +49,6 @@ Who owns each artefact is on the team page (`agents/README.md`, "Who owns what")
 | `improvements/IMPROVEMENTS.md` | the project's own improvement log | whenever a weakness is found (R-1.2) | `check-improvements.sh` |
 | `reviews/review.md`, `reviews/release-preflight.md` | dated independent reviews, the checklist before a release | before releases, on a schedule (R-10.2) | findings feed the backlog |
 | `setup/sdlc.config.sh`, `setup/AGENTS.md` | the bridge and the project constitution | once, by `adopt.sh` | unconfigured gate stages fail on purpose |
+| `setup/gitignore` | the project's first `.gitignore`: the gate's `build/` folder | once, by `adopt.sh`, when the project has none | |
 
 The method's own decisions and improvement log, shared by every project, live in `sipkai-pod/method/`.

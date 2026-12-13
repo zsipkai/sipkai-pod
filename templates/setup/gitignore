@@ -1,0 +1,4 @@
+# Created by sipkai-pod/sdlc/scripts/adopt.sh; the project adds its own lines.
+# The gate writes its last log, its receipts, review packs and second-opinion
+# packs here. A tracked log shows as a changed file after every gate run.
+build/

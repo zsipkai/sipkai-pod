@@ -19,5 +19,5 @@ The gate and its checks. They read folders, gate stages and tools from the proje
 | `second-opinion.sh` | the pack for the independent reviewer, paste or `--auto`; exit 3 when no second opinion was obtained (R-6.2) | Marketa at Validate, Sipk.ai at Review |
 | `cost-report.sh` | the bill from the ledger lines (R-7.3) | Tina |
 | `install-hooks.sh`, `pre-commit` | the local hook (R-3.5) | Ivan |
-| `adopt.sh` | creates `sdlc.config.sh`, the project's `AGENTS.md` and the team's workspace (board, stories, records, decisions, lessons learned, reviews, Sprint 0, the project's improvement log) in a project that includes the pod; never overwrites | Ivan in Sprint 0 |
+| `adopt.sh` | creates `sdlc.config.sh`, the project's `AGENTS.md`, a `.gitignore` for the gate's `build/` folder and the team's workspace (board, stories, records, decisions, lessons learned, reviews, Sprint 0, the project's improvement log) in a project that includes the pod; never overwrites | Ivan in Sprint 0 |
 | `lib.sh` | shared helpers | the others |

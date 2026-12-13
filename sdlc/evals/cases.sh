@@ -218,11 +218,15 @@ evaluate "improvements: the method's own logs pass"           0       "every app
 mkdir -p "$tmp/fresh/sipkai-pod/sdlc"; cp -R sipkai-pod/sdlc/scripts "$tmp/fresh/sipkai-pod/sdlc/scripts"; cp -R sipkai-pod/templates "$tmp/fresh/sipkai-pod/templates"; cp -R sipkai-pod/adapters "$tmp/fresh/sipkai-pod/adapters"; git -C "$tmp/fresh" init -q
 evaluate "adopt: a fresh project gets its workspace"          0       "created  delivery/sprint-0/" bash "$tmp/fresh/sipkai-pod/sdlc/scripts/adopt.sh"
 evaluate "adopt: running it again overwrites nothing"         0       "kept     delivery/backlog/BACKLOG.md" bash "$tmp/fresh/sipkai-pod/sdlc/scripts/adopt.sh"
+echo "node_modules/" > "$tmp/fresh/.gitignore"
+evaluate "adopt: an own .gitignore without build/ is kept and named" 0 "kept     .gitignore (add the line build/" bash "$tmp/fresh/sipkai-pod/sdlc/scripts/adopt.sh"
 # A brand-new project reaches a green fast gate on day one (no code, every code stage declared none).
 mkdir -p "$tmp/day1/sipkai-pod"; cp -R sipkai-pod/sdlc sipkai-pod/templates sipkai-pod/adapters "$tmp/day1/sipkai-pod/"; rm -rf "$tmp/day1/sipkai-pod/sdlc/evals"
 git -C "$tmp/day1" init -q && printf 'A new project.\n' > "$tmp/day1/README.md" && git -C "$tmp/day1" add README.md && git -C "$tmp/day1" -c user.email=eval@example.test -c user.name=eval commit -qm init
 day1() { (cd "$tmp/day1" && bash sipkai-pod/sdlc/scripts/adopt.sh >/dev/null && bash sipkai-pod/sdlc/scripts/sdlc-gate.sh --fast); }
 evaluate "adopt: a brand-new project's fast gate is green"   0       "GATE PASSED (--fast)"      day1
+# The gate has just written build/gate-last.log; the project's next commit leaves it out (SI-190).
+evaluate "adopt: the gate's log stays out of the next commit" 0       "nothing from build/ is staged" bash -c 'cd "$1" && [ -f build/gate-last.log ] && git add -A && ! git diff --cached --name-only | grep "^build/" && echo "nothing from build/ is staged"' _ "$tmp/day1"
 mkdir -p "$tmp/day1/delivery/backlog/change-records"; printf '# STORY-001: Built\n\nStage: DEVELOPED\n' > "$tmp/day1/delivery/backlog/change-records/STORY-001.md"
 evaluate "adopt: a stage declared none fails once code exists" nonzero "has built code"      bash -c 'cd "$1" && bash sipkai-pod/sdlc/scripts/sdlc-gate.sh --fast' _ "$tmp/day1"
 

@@ -10,7 +10,8 @@
 # record was incomplete — that is a finding, not a formatting problem.
 #
 # Usage: bash sipkai-pod/sdlc/scripts/second-opinion.sh STORY-NNN design|review [--auto]
-#   --auto  send the pack to the second family's API instead of pasting
+#   --auto  send the pack to the second family's API instead of pasting;
+#           read wherever it stands, before the story id too (SI-191)
 #           (key read from a file outside the repository, or the macOS Keychain item
 #           sipkai-openai-api, never stored in the repo; per-token cost
 #           on that account — the manual paste stays the free path).
@@ -21,10 +22,16 @@ set -euo pipefail
 SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPTS/lib.sh"
 
-STORY="${1:?usage: second-opinion.sh STORY-NNN design|review [--auto]}"
-STAGE="${2:?usage: second-opinion.sh STORY-NNN design|review [--auto]}"
-AUTO=0
-[ "${3:-}" = "--auto" ] && AUTO=1
+USAGE="usage: second-opinion.sh STORY-NNN design|review [--auto]"
+AUTO=0; STORY=""; STAGE=""
+for arg in "$@"; do
+  case "$arg" in
+    --auto) AUTO=1 ;;
+    -*) echo "Unknown option '$arg'; $USAGE" >&2; exit 1 ;;
+    *) if [ -z "$STORY" ]; then STORY="$arg"; elif [ -z "$STAGE" ]; then STAGE="$arg"; else echo "Too many arguments; $USAGE" >&2; exit 1; fi ;;
+  esac
+done
+[ -n "$STORY" ] && [ -n "$STAGE" ] || { echo "$USAGE" >&2; exit 1; }
 RECORD="${CHECK_RECORDS_DIR:-$SDLC_RECORDS_DIR}/${STORY}.md"
 [ -f "$RECORD" ] || { echo "No change record at $RECORD" >&2; exit 1; }
 case "$STAGE" in

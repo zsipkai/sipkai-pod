@@ -15,9 +15,9 @@ The gate and its checks. They read folders, gate stages and tools from the proje
 | `check-tools.sh` | required tools present, fail closed | every gate |
 | `check-md-links.py` | no broken relative links | every gate |
 | `check-dependency-lane.sh` | whether a lockfile-only update may take the dependency lane: only lockfiles and paperwork changed, manifests still satisfied, the shipped build byte-identical to `main`'s, the scan green; prints the receipt the record quotes (R-4.1) | Sipk.ai on `/quick`, before choosing the lane |
-| `review-pack.sh` | the one pack every reviewer of a round starts from: the record's contract without its ledger, earlier findings or verdicts, the named files' current text, and at Review the diff (R-6.1) | Sipk.ai at every design check and review |
+| `review-pack.sh` | the one pack every reviewer of a round starts from: the record's contract without its ledger, earlier findings or verdicts, the named files' current text, and at Review the diff, itself without the change records folder (R-6.1) | Sipk.ai at every design check and review |
 | `second-opinion.sh` | the pack for the independent reviewer, paste or `--auto`; exit 3 when no second opinion was obtained (R-6.2) | Marketa at Validate, Sipk.ai at Review |
 | `cost-report.sh` | the bill from the ledger lines (R-7.3) | Tina |
 | `install-hooks.sh`, `pre-commit` | the local hook (R-3.5) | Ivan |
-| `adopt.sh` | creates `sdlc.config.sh`, the project's `AGENTS.md` and the team's workspace (board, stories, records, decisions, lessons learned, reviews, Sprint 0, the project's improvement log) in a project that includes the pod; never overwrites | Ivan in Sprint 0 |
+| `adopt.sh` | creates `sdlc.config.sh`, the project's `AGENTS.md`, a `.gitignore` for the gate's `build/` folder and the team's workspace (board, stories, records, decisions, lessons learned, reviews, Sprint 0, the project's improvement log) in a project that includes the pod; never overwrites | Ivan in Sprint 0 |
 | `lib.sh` | shared helpers | the others |

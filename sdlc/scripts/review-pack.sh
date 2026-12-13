@@ -9,6 +9,9 @@
 # (without the spend ledger, earlier findings tables or second opinions,
 # and never the Review Verdict, so findings form before conclusions), the
 # current text of the files the record names, and for a review the diff.
+# The diff leaves the change records folder out: on a story branch it holds
+# the story's own record and its saved findings whole, and with them the
+# ledger, the earlier findings and the verdicts kept out above (SI-189).
 # A reviewer opens other files only to confirm or place a finding.
 #
 # Prints the pack's path. CHECK_RECORDS_DIR overrides the records folder.
@@ -67,8 +70,10 @@ OUT="build/review-pack-${STORY}-${STAGE}.md"
     echo
     echo "## The diff (${SDLC_MAIN_BRANCH:-main}...HEAD)"
     echo
+    echo "Without the change records folder, $SDLC_RECORDS_DIR/: the record's contract is above."
+    echo
     echo '```diff'
-    git diff "${SDLC_MAIN_BRANCH:-main}"...HEAD
+    git diff "${SDLC_MAIN_BRANCH:-main}"...HEAD -- . ":(exclude)$SDLC_RECORDS_DIR"
     echo '```'
   fi
 } > "$OUT"

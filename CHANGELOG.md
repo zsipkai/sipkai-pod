@@ -1,5 +1,16 @@
 # Sipk.ai POD changelog
 
+## Unreleased — proposed on 2026-12-13, not approved yet
+
+Fixes the founder asked for on 2026-12-13, after a project that had just adopted 2.10.0 could not pass its full gate. Everything here is a proposal on the branch `fix/evals-in-adopted-project`: its rows in `method/IMPROVEMENTS.md` are `PROPOSED`, and nothing counts as applied, or gets a version number, until he approves it with his name and date (R-1.2).
+
+- **The evaluations run in their own project** (SI-188). Started from a project's gate, `run-evals.sh` ran its cases inside that project, where 10 of 71 failed on day one: the fixtures are written for the evaluation project's folders and model name, not for the ones `adopt.sh` sets, and one case read the project's own branch. It now always builds the throwaway evaluation project and runs the cases there. The cases moved to `sdlc/evals/cases.sh` unchanged; two new ones prove that an adopting project is left out and that the cases refuse to start anywhere else.
+- **The review pack's diff leaves the record out** (SI-189). The case that failed on a story branch was right: the diff at the end of the pack held the story's own change record whole, and with it the ledger, the earlier findings and the Review Verdict that the pack strips from the record above (R-6.1). The diff now leaves the change records folder out and says so; one new case proves it. This changes what reviewers are sent.
+- **A new project ignores the gate's `build/` folder** (SI-190). `adopt.sh` created no `.gitignore`, so the first `git add -A` after a gate run committed `build/gate-last.log`, and every later run changed a tracked file and lost the full gate its receipt. `adopt.sh` now creates `.gitignore` from `templates/setup/gitignore` when the project has none, and names the line to add when the project's own does not ignore `build/`. Two new cases.
+- **`second-opinion.sh` reads `--auto` wherever it stands** (SI-191). Called as `second-opinion.sh --auto STORY-002 review` it took `--auto` for the story id and said "No change record at …/--auto.md". Any other option is now refused by name, and a third plain argument is refused instead of ignored. Two new cases.
+- **Three proposals with no change behind them.** SI-192: a session that an app cannot start in the project root has no route through `stage-start.sh` but an unplanned waiver; the check is unchanged and the founder decides. SI-193: the record and story templates still name `backlog/stories` and `backlog/change-records`, the layout from before 2.3.0. SI-194: `VERSION` still says 2.7.0. `VERSION` and the plugin manifest are not touched here: a version number is the founder's to give.
+- 78 process evaluations (71 before), the same number in the pod's own repository, in a project fresh from `adopt.sh` and in one on a story branch with a change record. Each of the eleven cases that failed there, and each new one, was shown to fail when the check behind it is broken in a scratch copy.
+
 ## 2.10.0 — 2026-11-01
 
 Token budgets no longer stop for the founder (SI-187). His decision, in his words: "You dont need to ask my anymore about budget raise, just raise and dont ask me never anynore", then "Yes, both", 2026-11-01.
